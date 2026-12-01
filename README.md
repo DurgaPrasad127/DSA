@@ -23,10 +23,6 @@ A collection of my solutions and practice problems from **Data Structures and Al
 ## 💻 Platforms
 
 - LeetCode
-- GeeksforGeeks
-- CodeChef
-- HackerRank
-- Other Coding Platforms
 
 ## 📁 Repository Structure
 
