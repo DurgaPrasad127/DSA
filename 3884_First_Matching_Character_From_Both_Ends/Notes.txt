@@ -1,0 +1,22 @@
+class Solution:
+    def firstMatchingIndex(self, s: str) -> int:
+        n = len(s)
+        i = 0
+        j = n - 1
+        while i <= j:
+            if s[i] == s[n - i - 1]:
+                return i
+            i += 1
+            j -= 1
+        return -1
+
+The Bottom Code was from 29, Mar, 2026
+class Solution:
+    def firstMatchingIndex(self, s: str) -> int:
+        n=len(s)
+        for i in range(n):
+            if s[i]==s[n-i-1]:
+                return i
+        return -1
+
+The First Daily Question From Completed Questions
