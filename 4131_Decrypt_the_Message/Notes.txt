@@ -1,0 +1,44 @@
+class Solution:
+    def decryptMessage(self, s: str) -> str:
+        # When '#' check the next join-number
+        # Substract(abs) the number with 26
+        # Apply Mod to the number
+        # Then string's ch just need the ch + number's letter(forward shift)
+        # This should be with ASCII Codes
+
+        tokens = s.split(" ")
+        res = []
+
+        for t in tokens:
+            word, key = t.split("#")
+            shift = int(key) % 26
+            f_shift = (26 - shift) % 26
+
+            dcrp = []
+            for ch in word:
+                pos = ord(ch) - ord("a")
+                new_pos = (pos + f_shift) % 26
+                dcrp.append(chr(new_pos + ord("a")))
+
+            res.append("".join(dcrp))
+        print(" ".join(res))
+        return " ".join(res)
+
+class Solution:
+    def decryptMessage(self, s: str) -> str:
+        tokens = s.split(" ")
+        res = []
+
+        for t in tokens:
+            word, key = t.split("#")
+            shift = int(key) % 26
+
+            dcrp = []
+            for ch in word:
+                pos = ord(ch) - ord("a")
+                new_pos = (pos - shift) % 26
+                dcrp.append(chr(new_pos + ord("a")))
+
+            res.append("".join(dcrp))
+            
+        return " ".join(res)
