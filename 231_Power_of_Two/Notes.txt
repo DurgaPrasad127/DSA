@@ -12,3 +12,13 @@ class Solution:
         while float(n) > 2.0:
             n = float(n / 2)
         return float(n) == 2.0
+
+class Solution:
+    def isPowerOfTwo(self, n: int) -> bool:
+        if n <= 0:
+            return False
+
+        while n % 2 == 0:
+            n //= 2
+
+        return n == 1
