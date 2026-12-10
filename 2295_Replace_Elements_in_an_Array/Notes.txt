@@ -1,0 +1,24 @@
+class Solution:
+    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
+        pos = {}
+        for idx, val in enumerate(nums):
+            pos[val] = idx
+            
+        for old_val, new_val in operations:
+            idx = pos.pop(old_val)
+            nums[idx] = new_val
+            pos[new_val] = idx
+
+        return nums
+
+TLE Occured: 78 / 80 Test cases passed
+class Solution:
+    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
+        i = 0
+        while i < len(operations):
+            for j in range(len(nums)):
+                if operations[i][0] == nums[j]:
+                    nums[j] = operations[i][1]
+            i += 1
+        #print(nums) #And Always comment the print statements while submitting (Increases Time Complexity) 
+        return nums
