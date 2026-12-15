@@ -10,7 +10,7 @@ class Solution:
         l, r = 1, n
         while l <= r:
             mid = (l+r) // 2        # l + (r-l)//2 same use case for other lang.s
-            res = guess(mid)
+            res = 0#guess(mid) #to not show the error in the editor remove 0 and # for res and rest is ok
             if res == 0:
                 return mid
             elif res < 0:
