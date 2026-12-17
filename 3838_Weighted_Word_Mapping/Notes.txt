@@ -1,0 +1,27 @@
+12ms:
+class Solution:
+    def mapWordWeights(self, words: List[str], weights: List[int]) -> str:
+        letters = 'zyxwvutsrqponmlkjihgfedcba'
+        res = ''
+        for i in range(len(words)):
+            ans = 0
+            for j in range(len(words[i])):
+                idx = abs(25 - letters.index(words[i][j]))
+                ans += weights[idx]
+            l = ans % 26
+            res += letters[l]
+        return res
+
+26ms:
+class Solution:
+    def mapWordWeights(self, words: List[str], weights: List[int]) -> str:
+        letters = ['z','y','x','w','v','u','t','s','r','q','p','o','n','m','l','k','j','i','h','g','f','e','d','c','b','a']
+        res = ''
+        for i in range(len(words)):
+            ans = 0
+            for j in range(len(words[i])):
+                idx = abs(25 - letters.index(words[i][j]))
+                ans += weights[idx]
+            l = ans % 26
+            res += letters[l]
+        return res
