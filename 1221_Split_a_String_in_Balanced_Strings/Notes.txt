@@ -1,0 +1,32 @@
+Own:
+class Solution:
+    def balancedStringSplit(self, s: str) -> int:
+        r = l = 0
+        res = 0
+        for ch in s:
+            if r == l:
+                res += 1
+                r = l = 0
+            if ch == "R":
+                r += 1
+            else:
+                l += 1
+        return res
+
+Someone's: #so they use only one var it's good
+class Solution:
+    def balancedStringSplit(self, s: str) -> int:
+        
+        balance = 0
+        count = 0
+
+        for ch in s:
+            if ch == 'R':
+                balance += 1
+            else:
+                balance -= 1
+            
+            if balance == 0:
+                count += 1
+        
+        return count 
