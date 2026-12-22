@@ -1,0 +1,19 @@
+class Solution:
+    def sumIndicesWithKSetBits(self, nums: List[int], k: int) -> int:
+        idx = []
+        res = 0
+        for i in range(len(nums)):
+            idx.append(bin(i)[2:])
+            if idx[i].count("1") == k:
+                res += nums[i]
+        return res
+
+
+class Solution:
+    def sumIndicesWithKSetBits(self, nums: List[int], k: int) -> int:
+        s=0
+        for i in range(len(nums)):
+            if i.bit_count()==k:    #Remember this line
+                s+=nums[i]
+        return s
+        
