@@ -10,3 +10,26 @@ class Solution:
                     mn = nums[j]
                 res += mx - mn
         return res
+
+
+
+class Solution:
+    def subArrayRanges(self, nums: list[int]) -> int:
+        res = 0
+        for i in range(len(nums)):
+            cur_min = nums[i]
+            cur_max = nums[i]        
+            for j in range(i,len(nums)):
+                cur_min = min(cur_min,nums[j])
+                cur_max = max(cur_max,nums[j])
+                res += cur_max - cur_min
+        return res
+
+        #The following codes executes few not all O(N^3) Time Comp.
+        """res = 0
+        for i in range(len(nums)):
+            r = 0
+            for j in range(i,len(nums)):
+                r += max(nums[i:j+1]) - min(nums[i:j+1])
+            res += r
+        return res"""
