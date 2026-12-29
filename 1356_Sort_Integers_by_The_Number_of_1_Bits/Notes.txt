@@ -1,0 +1,10 @@
+class Solution:
+    def sortByBits(self, arr: list[int]) -> list[int]:
+        return sorted(arr, key=lambda x: (x.bit_count(), x))
+
+class Solution:
+    def sortByBits(self, arr: list[int]) -> list[int]:
+        res = []
+        for num in arr:
+            res.append(num.bit_count())
+        return [x for _, x in sorted(zip(res, arr))]
